@@ -61,7 +61,24 @@ for k, v in df_day_count_.items():
 plt.show()
 
 
-# check for the most bussiest long-lat
 # avg. ride hourly
+df_hours_ = pd.to_datetime(df["Trip Start Timestamp"]).dt.hour
+df_hour_count_ = dict(Counter(df_hours_))
+df_hour_count_ = {k: v for k, v in sorted(df_hour_count_.items(), key=lambda x: x[0])}
+
+num_days = len(df_day_count_)
+hours = list(df_hour_count_.keys())
+avg_rides_per_hour = [v / num_days for v in df_hour_count_.values()]
+
+plt.figure(figsize=(12, 6))
+plt.bar(hours, avg_rides_per_hour)
+plt.xticks(range(24))
+plt.xlabel("Hour of Day")
+plt.ylabel("Average Number of Rides")
+plt.title("Average Hourly Ride Count in Chicago")
+plt.show()
+
+
+# check for the most bussiest long-lat
 # price hourly
 
